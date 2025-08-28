@@ -155,11 +155,14 @@ app.use((err, req, res, next) => {
     });
 });
 
-// 404 handler
+// 404 handler - phải đặt ở cuối cùng
 app.use('*', (req, res) => {
+    console.log(`404 - Endpoint không tồn tại: ${req.method} ${req.originalUrl}`);
     res.status(404).json({
         success: false,
-        message: 'Endpoint không tồn tại'
+        message: 'Endpoint không tồn tại',
+        path: req.originalUrl,
+        method: req.method
     });
 });
 
